@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Пользователи
 
-## Getting Started
+Страница Next.js получает список через `GET /api/users`. Нажмите «Добавить», укажите имя, возраст и статус и нажмите «Сохранить». Форма отправляет данные в `POST /api/users`, после чего таблица обновляется автоматически. Нажмите на имя, чтобы открыть карточку пользователя.
 
-First, run the development server:
+## Запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Из корня проекта в первом терминале запустите Express на порту 3000.
+
+```sh
+npm --prefix backend start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Во втором терминале из корня проекта запустите Next.js на порту 3001.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Откройте [список пользователей](http://localhost:3001). [Ответ API в JSON](http://localhost:3000/api/users) можно проверить отдельно. Express хранит данные в памяти, поэтому после перезапуска восстанавливается исходный список.
 
-## Learn More
+## Установка после клонирования
 
-To learn more about Next.js, take a look at the following resources:
+Используйте Node.js 22.9+ и выполните команды из корня проекта перед первым запуском.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm ci
+npm --prefix backend ci
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Чтобы использовать другой адрес API, задайте `API_URL` в корневом `.env.local` без пути `/api/users`. Для запуска Express в режиме наблюдения скопируйте `backend/.env.example` в `backend/.env` и выполните `npm --prefix backend run dev`.
