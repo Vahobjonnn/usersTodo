@@ -1,8 +1,5 @@
 import app from './app.js';
+import { logger } from './logger.js';
 
-const PORT = process.env.PORT ?? 3000;
-
-app.listen(PORT, (error) => {
-  if (error) throw error;
-  console.log(`API on http://localhost:${PORT}`);
-});
+const port = Number(process.env.PORT) || 3000;
+app.listen(port, () => logger.info(`WEARLY API on http://localhost:${port}`));
